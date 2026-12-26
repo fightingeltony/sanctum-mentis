@@ -422,8 +422,9 @@ export default function LectioNarrativeViewer({ lectio, topicData }: Props) {
 
       </div>{/* /stage */}
 
-      {/* Fuss: zurück · Dots · weiter */}
-      <div className="lc-foot">
+      {/* Fuss: zurück · Dots · weiter – liegt ausserhalb der Stage und braucht
+          --voice darum selbst, sonst sind aktiver Punkt und Fokusring unsichtbar */}
+      <div className="lc-foot" style={{ ['--voice' as string]: activeVoiceColor }}>
         <div className="foot-row">
           <button
             className={`zurueck${idx === 0 ? ' hide' : ''}`}
@@ -662,9 +663,11 @@ export default function LectioNarrativeViewer({ lectio, topicData }: Props) {
           padding: 52px 0 26px;
           display: flex; flex-direction: column; align-items: center;
           pointer-events: none;
+          /* Deckend bis über die Beschriftung, erst darüber ausblenden –
+             sonst scheint der Lesetext durch «weiter»/«zurück» */
           background: linear-gradient(to top,
-            var(--bg-deep) 38%,
-            color-mix(in oklch, var(--bg-deep) 55%, transparent) 70%,
+            var(--bg-deep) 62%,
+            color-mix(in oklch, var(--bg-deep) 55%, transparent) 82%,
             transparent);
         }
         .foot-row {
@@ -675,18 +678,19 @@ export default function LectioNarrativeViewer({ lectio, topicData }: Props) {
         .weiter, .zurueck {
           background: none; border: none; cursor: pointer;
           display: inline-flex; flex-direction: column; align-items: center; gap: 7px;
-          color: var(--fg-dim); font-family: inherit;
- font-size: 9.5px; letter-spacing: 0.16em; 
-          transition: color .3s, opacity .4s;
+          color: var(--fg-muted); font-family: inherit;
+          font-size: 12px; letter-spacing: 0.12em;
+          transition: color .3s, opacity .4s, visibility .4s;
           min-width: 56px;
         }
         @media (hover: hover) { .weiter:hover, .zurueck:hover { color: var(--voice); } }
         .weiter:focus-visible, .zurueck:focus-visible { outline: 2px solid var(--voice); outline-offset: 4px; border-radius: 3px; }
         .arr { animation: nudge 3.6s ease-in-out infinite; }
         .arr-l { animation: nudge-up 3.6s ease-in-out infinite; }
-        .weiter.hide, .zurueck.hide { opacity: 0; pointer-events: none; }
+        /* visibility: sonst nimmt der unsichtbare Knopf weiter den Tab-Fokus an */
+        .weiter.hide, .zurueck.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
-        .dots { flex: 1; display: flex; justify-content: center; align-items: center; gap: 4px; }
+        .dots { flex: 1; min-width: 0; display: flex; justify-content: center; align-items: center; gap: 4px; }
         .dots button {
           /* 8px-Punkt in einer 24px-Trefffläche – Touch und Fokusring brauchen Raum */
           width: 24px; height: 24px; padding: 0; border: none; background: none;
@@ -730,6 +734,9 @@ export default function LectioNarrativeViewer({ lectio, topicData }: Props) {
           .station-inner { padding: 28px 22px 200px; }
           :global(.brand) { top: 14px; left: 14px; padding: 4px 9px; font-size: 9px; }
           .lc-counter { top: 16px; right: 16px; }
+          /* Acht Punkte plus Beschriftung müssen auch auf 320px passen */
+          .foot-row { padding: 0 14px; }
+          .dots { gap: 0; }
         }
       `}</style>
     </>
