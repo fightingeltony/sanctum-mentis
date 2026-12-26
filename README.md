@@ -30,13 +30,12 @@ Jedes Element trägt mehrere Versions-Strings (Level 1 bis Level 5). Die Engine 
 Routen-Wechsel (Bibliothek → Tableau → Lectio …) bekommen einen kurzen Cross-Fade
 über die native View-Transitions-API. Als **Experiment** markiert:
 
-- **Was:** Reacts experimentelle `<ViewTransition>`-Boundary um die Routen-Children,
-  aktiviert durch das Next-Flag `experimental.viewTransition` in `next.config.ts`.
+- **Was:** Reacts `<ViewTransition>`-Boundary um die Routen-Children. Seit Next 16.3
+  ohne Flag (`experimental.viewTransition` wurde entfernt).
 - **Wo:** `src/components/RouteViewTransition.tsx`, eingebunden in `src/app/layout.tsx`.
   Nur Routen-Wechsel – die Sternkarte behält ihre eigenen Übergänge.
-- **Abschalten:** Flag in `next.config.ts` entfernen und in `layout.tsx` den
-  `<RouteViewTransition>`-Wrapper durch `{children}` ersetzen. Keine weiteren
-  Abhängigkeiten; danach verhält sich die App exakt wie vorher.
+- **Abschalten:** in `layout.tsx` den `<RouteViewTransition>`-Wrapper durch
+  `{children}` ersetzen. Keine weiteren Abhängigkeiten.
 - `prefers-reduced-motion: reduce` → keine Transition (Regel in `globals.css`).
   Browser ohne Support: normaler harter Wechsel, kein Polyfill.
 
