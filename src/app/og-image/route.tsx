@@ -26,7 +26,8 @@ export async function GET() {
           justifyContent:  'center',
           backgroundColor: '#F2EAD8',
           position:        'relative',
-          overflow:        'hidden',
+          // Kein overflow: hidden – next/og 16.5.3 verschluckt damit
+          // 1px hohe Flächen, die waagrechte Achse fehlte. Der Bildrand schneidet ohnehin.
         }}
       >
         {/* ── Background: faint quadrant grid ── */}

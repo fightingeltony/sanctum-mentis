@@ -20,14 +20,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: findProjectRoot(__dirname),
   },
+  // Seit Next 16.3 schreibt `next dev` eigene Blöcke in die AGENTS.md. Die Datei
+  // pflegen wir selbst – darum beide Automatiken aus (wie vor dem Update).
+  agentRules: false,
   experimental: {
-    // EXPERIMENT · View Transitions (CSS-Modernisierung Schritt 3, 3.7.26):
-    // sanfter Cross-Fade bei Routen-Wechseln (Bibliothek → Tableau → Lectio).
-    // Aktiviert React's <ViewTransition>-Boundary in src/app/layout.tsx
-    // (RouteViewTransition). Abschalten: dieses Flag entfernen UND den
-    // RouteViewTransition-Wrapper in layout.tsx auf {children} zurückbauen –
-    // keine weiteren Abhängigkeiten. Doku: README «View Transitions».
-    viewTransition: true,
+    agentUpgrade: false,
   },
 };
 
